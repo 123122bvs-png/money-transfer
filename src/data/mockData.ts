@@ -1,0 +1,211 @@
+import type { ArenaContact, BankAccountOption, Transaction, UserProfile } from '../types';
+
+export const INITIAL_BALANCE = 1250.0;
+
+export const CURRENT_USER: UserProfile = {
+  name: 'Alex Morgan',
+  arenaId: '@PlayerOne',
+  email: 'playerone@arena.gg',
+  initials: 'P1',
+};
+
+export const QUICK_TRANSFER_AMOUNTS = [10, 25, 50, 100] as const;
+
+export const QUICK_DEPOSIT_AMOUNTS = [50, 100, 250, 500] as const;
+
+export const ARENA_CONTACTS: ArenaContact[] = [
+  {
+    id: 'c-1',
+    name: 'Sarah Chen',
+    firstName: 'Sarah',
+    arenaId: '@SarahChen',
+    email: 'sarah.chen@arena.gg',
+    initials: 'SC',
+    avatarTone: 'bg-[#0A2540] text-white',
+    online: true,
+  },
+  {
+    id: 'c-2',
+    name: 'Marcus Vance',
+    firstName: 'Marcus',
+    arenaId: '@MarcusV',
+    email: 'marcus.vance@arena.gg',
+    initials: 'MV',
+    avatarTone: 'bg-[#1D4ED8] text-white',
+    online: true,
+  },
+  {
+    id: 'c-3',
+    name: 'Elena Rostova',
+    firstName: 'Elena',
+    arenaId: '@ElenaR',
+    email: 'elena.rostova@arena.gg',
+    initials: 'ER',
+    avatarTone: 'bg-[#0F766E] text-white',
+    online: false,
+  },
+  {
+    id: 'c-4',
+    name: 'Devon Kim',
+    firstName: 'Devon',
+    arenaId: '@DevonK',
+    email: 'devon.kim@arena.gg',
+    initials: 'DK',
+    avatarTone: 'bg-[#334155] text-white',
+    online: true,
+  },
+  {
+    id: 'c-5',
+    name: 'Priya Nair',
+    firstName: 'Priya',
+    arenaId: '@PriyaN',
+    email: 'priya.nair@arena.gg',
+    initials: 'PN',
+    avatarTone: 'bg-[#3730A3] text-white',
+    online: false,
+  },
+  {
+    id: 'c-6',
+    name: 'Lucas Meyer',
+    firstName: 'Lucas',
+    arenaId: '@LucasM',
+    email: 'lucas.meyer@arena.gg',
+    initials: 'LM',
+    avatarTone: 'bg-[#0369A1] text-white',
+    online: false,
+  },
+];
+
+export const SAMPLE_BANK_ACCOUNTS: BankAccountOption[] = [
+  {
+    id: 'bank-chase',
+    institution: 'Chase Bank',
+    accountType: 'Total Checking',
+    last4: '4821',
+    routingLast4: '0021',
+    payoutSpeed: 'Instant & Standard ACH',
+  },
+  {
+    id: 'bank-mercury',
+    institution: 'Mercury',
+    accountType: 'Personal Checking',
+    last4: '1094',
+    routingLast4: '3910',
+    payoutSpeed: 'Instant & Standard ACH',
+  },
+  {
+    id: 'bank-bofa',
+    institution: 'Bank of America',
+    accountType: 'Advantage Plus',
+    last4: '7732',
+    routingLast4: '0095',
+    payoutSpeed: '1–2 Business Days',
+  },
+];
+
+function hoursAgo(hours: number): string {
+  return new Date(Date.now() - hours * 60 * 60 * 1000).toISOString();
+}
+
+export function createInitialTransactions(): Transaction[] {
+  return [
+    {
+      id: 'tx-107',
+      referenceId: 'TXN-9482K1',
+      type: 'received',
+      counterpartyName: 'Sarah Chen',
+      counterpartyHandle: '@SarahChen',
+      counterpartyInitials: 'SC',
+      avatarTone: 'bg-[#0A2540] text-white',
+      amount: 180.0,
+      note: 'Weekend tournament prize split',
+      createdAt: hoursAgo(2.5),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-106',
+      referenceId: 'TXN-8319M4',
+      type: 'sent',
+      counterpartyName: 'Marcus Vance',
+      counterpartyHandle: '@MarcusV',
+      counterpartyInitials: 'MV',
+      avatarTone: 'bg-[#1D4ED8] text-white',
+      amount: 45.0,
+      note: 'Dinner after finals match',
+      createdAt: hoursAgo(7),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-105',
+      referenceId: 'TXN-7741R2',
+      type: 'sent',
+      counterpartyName: 'Elena Rostova',
+      counterpartyHandle: '@ElenaR',
+      counterpartyInitials: 'ER',
+      avatarTone: 'bg-[#0F766E] text-white',
+      amount: 25.0,
+      note: 'Arena pass reimbursement',
+      createdAt: hoursAgo(26),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-104',
+      referenceId: 'TXN-6920D8',
+      type: 'received',
+      counterpartyName: 'Devon Kim',
+      counterpartyHandle: '@DevonK',
+      counterpartyInitials: 'DK',
+      avatarTone: 'bg-[#334155] text-white',
+      amount: 95.0,
+      note: 'Design sprint collaboration',
+      createdAt: hoursAgo(52),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-103',
+      referenceId: 'TXN-5504P9',
+      type: 'sent',
+      counterpartyName: 'Priya Nair',
+      counterpartyHandle: '@PriyaN',
+      counterpartyInitials: 'PN',
+      avatarTone: 'bg-[#3730A3] text-white',
+      amount: 60.0,
+      note: 'Shared lobby server hosting',
+      createdAt: hoursAgo(98),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-102',
+      referenceId: 'TXN-4128L3',
+      type: 'received',
+      counterpartyName: 'Lucas Meyer',
+      counterpartyHandle: '@LucasM',
+      counterpartyInitials: 'LM',
+      avatarTone: 'bg-[#0369A1] text-white',
+      amount: 120.0,
+      note: 'Strategy coaching session',
+      createdAt: hoursAgo(148),
+      status: 'Completed',
+      fee: 0,
+    },
+    {
+      id: 'tx-101',
+      referenceId: 'TXN-3091W7',
+      type: 'deposit',
+      counterpartyName: 'Wallet Top-Up',
+      counterpartyHandle: 'Debit Card •••• 9014',
+      counterpartyInitials: 'WT',
+      avatarTone: 'bg-blue-50 text-blue-700 border border-blue-200',
+      amount: 500.0,
+      note: 'Added funds to arena wallet',
+      createdAt: hoursAgo(210),
+      status: 'Completed',
+      fee: 0,
+    },
+  ];
+}
